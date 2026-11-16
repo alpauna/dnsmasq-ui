@@ -7,7 +7,9 @@
 #   1. In the dnsmasq-ui dashboard: Config page -> ACME Hook Keys ->
 #      Generate. Copy the key shown -- it's shown exactly once and only
 #      its hash is ever stored, so a lost key means generating a new one.
-#   2. export DNSMASQUI_URL="http://192.168.0.230:5000"
+#   2. (first run only -- the hook saves both into account.conf so cron
+#      renewals keep working)
+#      export DNSMASQUI_URL="http://192.168.0.230:5000"
 #      export DNSMASQUI_TOKEN="<the key from step 1>"
 #      acme.sh --issue -d example.ad.alshowto.com --dns dns_dnsmasqui
 #   3. If this key is ever compromised or no longer needed, revoke it from
@@ -36,12 +38,18 @@ _dnsmasqui_call() {
   fulldomain="$2"
   txtvalue="$3"
 
-  DNSMASQUI_URL="${DNSMASQUI_URL:-}"
-  DNSMASQUI_TOKEN="${DNSMASQUI_TOKEN:-}"
+  # Exported values win; otherwise fall back to what a previous run saved
+  # into account.conf. Without the save, unattended `acme.sh --cron`
+  # renewals have neither variable and fail at "add TXT" (this broke
+  # mgmt.alshowto.com's renewals from 2026-10-12 until fixed).
+  DNSMASQUI_URL="${DNSMASQUI_URL:-$(_readaccountconf_mutable DNSMASQUI_URL)}"
+  DNSMASQUI_TOKEN="${DNSMASQUI_TOKEN:-$(_readaccountconf_mutable DNSMASQUI_TOKEN)}"
   if [ -z "$DNSMASQUI_URL" ] || [ -z "$DNSMASQUI_TOKEN" ]; then
-    _err "DNSMASQUI_URL and DNSMASQUI_TOKEN must both be exported before calling acme.sh"
+    _err "DNSMASQUI_URL and DNSMASQUI_TOKEN must both be exported (first run only; they're saved afterwards)"
     return 1
   fi
+  _saveaccountconf_mutable DNSMASQUI_URL "$DNSMASQUI_URL"
+  _saveaccountconf_mutable DNSMASQUI_TOKEN "$DNSMASQUI_TOKEN"
 
   response_file=$(mktemp)
   http_code=$(curl -s -o "$response_file" -w '%{http_code}' \
