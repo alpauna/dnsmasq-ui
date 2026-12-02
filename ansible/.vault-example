@@ -64,3 +64,15 @@ monitoring_secrets:
 cluster_secrets:
   cluster_name: "pve"
   cluster_password: ""  # Cluster join password (if needed)
+
+# BIND TSIG keys for RFC2136 updates (bind9-setup.yml writes them to
+# /etc/bind/named.conf.tsig-keys on the primary only, root:bind 0640).
+# Names must match the keys used in public_zones[].update_grant.
+# Generate a new secret with: tsig-keygen -a hmac-sha256 <name>
+vault_bind_tsig_keys:
+  - name: traefik-acme
+    algorithm: hmac-sha256
+    secret: "BASE64_SECRET_HERE"
+  - name: rvtx-acme
+    algorithm: hmac-sha256
+    secret: "BASE64_SECRET_HERE"

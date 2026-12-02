@@ -17,12 +17,12 @@
         {
           "domain": "10g-sw01.ad.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b004:b120:5ea6:e6ff:fe27:417c"
+          "value": "2605:4a80:b004:4070:5ea6:e6ff:fe27:417c"
         },
         {
           "domain": "10g-sw02.ad.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b004:b120:56af:97ff:fe8f:c7a7"
+          "value": "2605:4a80:b004:4070:56af:97ff:fe8f:c7a7"
         },
         {
           "domain": "dns01.ad.alshowto.com",
@@ -52,7 +52,7 @@
         {
           "domain": "middle-01.ad.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b004:b120:be24:11ff:fed7:4cec"
+          "value": "2605:4a80:b004:4070:be24:11ff:fed7:4cec"
         },
         {
           "domain": "esphome.ad.alshowto.com",
@@ -117,17 +117,17 @@
         {
           "domain": "dns01.ad.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b004:b120:be24:11ff:fe0b:7855"
+          "value": "2605:4a80:b004:4070:be24:11ff:fe0b:7855"
         },
         {
           "domain": "dns02.ad.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b004:b120:be24:11ff:fe46:494d"
+          "value": "2605:4a80:b004:4070:be24:11ff:fe46:494d"
         },
         {
           "domain": "dns03.ad.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b004:b120:be24:11ff:fe5c:e83c"
+          "value": "2605:4a80:b004:4070:be24:11ff:fe5c:e83c"
         },
         {
           "domain": "dns.ad.alshowto.com",
@@ -137,17 +137,7 @@
         {
           "domain": "dns.ad.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b004:b120::230"
-        },
-        {
-          "domain": "c.7.1.4.7.2.e.f.f.f.6.e.6.a.e.5.0.2.1.b.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "10g-sw01.ad.alshowto.com"
-        },
-        {
-          "domain": "7.a.7.c.f.8.e.f.f.f.7.9.f.a.6.5.0.2.1.b.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "10g-sw02.ad.alshowto.com"
+          "value": "2605:4a80:b004:4070::230"
         },
         {
           "domain": "231.0.168.192.in-addr.arpa",
@@ -175,32 +165,42 @@
           "value": "middle-01.ad.alshowto.com"
         },
         {
-          "domain": "c.e.c.4.7.d.e.f.f.f.1.1.4.2.e.b.0.2.1.b.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "middle-01.ad.alshowto.com"
-        },
-        {
-          "domain": "5.5.8.7.b.0.e.f.f.f.1.1.4.2.e.b.0.2.1.b.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "dns01.ad.alshowto.com"
-        },
-        {
-          "domain": "d.4.9.4.6.4.e.f.f.f.1.1.4.2.e.b.0.2.1.b.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "dns02.ad.alshowto.com"
-        },
-        {
-          "domain": "c.3.8.e.c.5.e.f.f.f.1.1.4.2.e.b.0.2.1.b.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "dns03.ad.alshowto.com"
-        },
-        {
           "domain": "230.0.168.192.in-addr.arpa",
           "type": "PTR",
           "value": "dns.ad.alshowto.com"
         },
         {
-          "domain": "0.3.2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.1.b.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "domain": "c.e.c.4.7.d.e.f.f.f.1.1.4.2.e.b.0.7.0.4.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "middle-01.ad.alshowto.com"
+        },
+        {
+          "domain": "c.7.1.4.7.2.e.f.f.f.6.e.6.a.e.5.0.7.0.4.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "10g-sw01.ad.alshowto.com"
+        },
+        {
+          "domain": "7.a.7.c.f.8.e.f.f.f.7.9.f.a.6.5.0.7.0.4.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "10g-sw02.ad.alshowto.com"
+        },
+        {
+          "domain": "5.5.8.7.b.0.e.f.f.f.1.1.4.2.e.b.0.7.0.4.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "dns01.ad.alshowto.com"
+        },
+        {
+          "domain": "d.4.9.4.6.4.e.f.f.f.1.1.4.2.e.b.0.7.0.4.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "dns02.ad.alshowto.com"
+        },
+        {
+          "domain": "c.3.8.e.c.5.e.f.f.f.1.1.4.2.e.b.0.7.0.4.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "dns03.ad.alshowto.com"
+        },
+        {
+          "domain": "0.3.2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.7.0.4.4.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
           "type": "PTR",
           "value": "dns.ad.alshowto.com"
         }
@@ -250,7 +250,7 @@
         {
           "domain": "wifi.mgmt.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b009:c100:8269:1aff:fe02:4936"
+          "value": "2605:4a80:b00c:7900:8269:1aff:fe02:4936"
         },
         {
           "domain": "wifi.mgmt.alshowto.com",
@@ -265,22 +265,22 @@
         {
           "domain": "pve01.mgmt.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b009:c100::11"
+          "value": "2605:4a80:b00c:7900::11"
         },
         {
           "domain": "pve04.mgmt.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b009:c100::14"
+          "value": "2605:4a80:b00c:7900::14"
         },
         {
           "domain": "pve06.mgmt.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b009:c100::16"
+          "value": "2605:4a80:b00c:7900::16"
         },
         {
           "domain": "pve3.mgmt.alshowto.com",
           "type": "AAAA",
-          "value": "2605:4a80:b009:c100::13"
+          "value": "2605:4a80:b00c:7900::13"
         },
         {
           "domain": "pve01.mgmt.alshowto.com",
@@ -303,34 +303,9 @@
           "value": "192.168.7.13"
         },
         {
-          "domain": "6.3.9.4.2.0.e.f.f.f.a.1.9.6.2.8.0.0.1.c.9.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "wifi.mgmt.alshowto.com"
-        },
-        {
           "domain": "21.7.168.192.in-addr.arpa",
           "type": "PTR",
           "value": "wifi.mgmt.alshowto.com"
-        },
-        {
-          "domain": "1.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.1.c.9.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "pve01.mgmt.alshowto.com"
-        },
-        {
-          "domain": "4.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.1.c.9.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "pve04.mgmt.alshowto.com"
-        },
-        {
-          "domain": "6.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.1.c.9.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "pve06.mgmt.alshowto.com"
-        },
-        {
-          "domain": "3.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.1.c.9.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
-          "type": "PTR",
-          "value": "pve3.mgmt.alshowto.com"
         },
         {
           "domain": "11.7.168.192.in-addr.arpa",
@@ -351,6 +326,41 @@
           "domain": "13.7.168.192.in-addr.arpa",
           "type": "PTR",
           "value": "pve3.mgmt.alshowto.com"
+        },
+        {
+          "domain": "mgmt.alshowto.com",
+          "type": "A",
+          "value": "96.2.31.118"
+        },
+        {
+          "domain": "*.mgmt.alshowto.com",
+          "type": "A",
+          "value": "96.2.31.118"
+        },
+        {
+          "domain": "6.3.9.4.2.0.e.f.f.f.a.1.9.6.2.8.0.0.9.7.c.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "wifi.mgmt.alshowto.com"
+        },
+        {
+          "domain": "1.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.9.7.c.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "pve01.mgmt.alshowto.com"
+        },
+        {
+          "domain": "4.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.9.7.c.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "pve04.mgmt.alshowto.com"
+        },
+        {
+          "domain": "6.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.9.7.c.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "pve06.mgmt.alshowto.com"
+        },
+        {
+          "domain": "3.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.9.7.c.0.0.b.0.8.a.4.5.0.6.2.ip6.arpa",
+          "type": "PTR",
+          "value": "pve3.mgmt.alshowto.com"
         }
       ],
       "soa": {
@@ -361,7 +371,111 @@
         "retry": 1800,
         "expire": 604800,
         "ttl": 3600
-      }
+      },
+      "dynamic_primary": "dns01"
+    },
+    {
+      "name": "iot.alshowto.com",
+      "description": "ESP32/Zigbee/Thread/Matter IoT devices",
+      "type": "local",
+      "records": []
+    },
+    {
+      "name": "rv-tx.com",
+      "description": "rv-tx project test domain, self-hosted DNS-01",
+      "type": "local",
+      "records": [
+        {
+          "domain": "ns1.rv-tx.com",
+          "type": "A",
+          "value": "96.2.31.50"
+        },
+        {
+          "domain": "ns1.rv-tx.com",
+          "type": "AAAA",
+          "value": "2001:48f8:20:0:d8fb:8e4d:9ef1:3326"
+        },
+        {
+          "domain": "ns2.rv-tx.com",
+          "type": "A",
+          "value": "165.23.32.238"
+        },
+        {
+          "domain": "ns2.rv-tx.com",
+          "type": "AAAA",
+          "value": "2001:48f8:20:0:c9ac:caaa:c441:5740"
+        },
+        {
+          "domain": "0.4.7.5.1.4.4.c.a.a.a.c.c.a.9.c.0.0.0.0.0.2.0.0.8.f.8.4.1.0.0.2.ip6.arpa",
+          "type": "PTR",
+          "value": "ns2.rv-tx.com"
+        },
+        {
+          "domain": "rv-tx.com",
+          "type": "A",
+          "value": "96.2.31.50"
+        },
+        {
+          "domain": "*.rv-tx.com",
+          "type": "A",
+          "value": "96.2.31.50"
+        },
+        {
+          "domain": "rv-tx.com",
+          "type": "AAAA",
+          "value": "2001:48f8:20:0:d8fb:8e4d:9ef1:3326"
+        },
+        {
+          "domain": "*.rv-tx.com",
+          "type": "AAAA",
+          "value": "2001:48f8:20:0:d8fb:8e4d:9ef1:3326"
+        },
+        {
+          "domain": "rv-tx.com",
+          "type": "AAAA",
+          "value": "2001:48f8:20:0:7579:c7bf:94b7:7293"
+        },
+        {
+          "domain": "*.rv-tx.com",
+          "type": "AAAA",
+          "value": "2001:48f8:20:0:7579:c7bf:94b7:7293"
+        },
+        {
+          "domain": "50.31.2.96.in-addr.arpa",
+          "type": "PTR",
+          "value": "ns1.rv-tx.com"
+        },
+        {
+          "domain": "50.31.2.96.in-addr.arpa",
+          "type": "PTR",
+          "value": "rv-tx.com"
+        },
+        {
+          "domain": "50.31.2.96.in-addr.arpa",
+          "type": "PTR",
+          "value": "*.rv-tx.com"
+        },
+        {
+          "domain": "6.2.3.3.1.f.e.9.d.4.e.8.b.f.8.d.0.0.0.0.0.2.0.0.8.f.8.4.1.0.0.2.ip6.arpa",
+          "type": "PTR",
+          "value": "ns1.rv-tx.com"
+        },
+        {
+          "domain": "6.2.3.3.1.f.e.9.d.4.e.8.b.f.8.d.0.0.0.0.0.2.0.0.8.f.8.4.1.0.0.2.ip6.arpa",
+          "type": "PTR",
+          "value": "rv-tx.com"
+        },
+        {
+          "domain": "6.2.3.3.1.f.e.9.d.4.e.8.b.f.8.d.0.0.0.0.0.2.0.0.8.f.8.4.1.0.0.2.ip6.arpa",
+          "type": "PTR",
+          "value": "*.rv-tx.com"
+        }
+      ],
+      "ns_hostnames": [
+        "ns1.rv-tx.com",
+        "ns2.rv-tx.com"
+      ],
+      "dynamic_primary": "dns01"
     }
   ],
   "servers": {
@@ -448,17 +562,17 @@
       "listen_port": 51820,
       "persistent_keepalive": 25
     },
-    "keepalive_vip6": "2605:4a80:b004:b120::230",
+    "keepalive_vip6": "2605:4a80:b004:4070::230",
     "subnets": {
       "lan": {
         "cidr_v4": "192.168.0.0/23",
-        "prefix_v6": "2605:4a80:b004:b120::/64",
+        "prefix_v6": "2605:4a80:b004:4070::/64",
         "primary_dns": "dns01",
         "interface": "eth0"
       },
       "mgmt": {
         "cidr_v4": "192.168.7.0/24",
-        "prefix_v6": "2605:4a80:b009:c100::/64",
+        "prefix_v6": "2605:4a80:b00c:7900::/64",
         "primary_dns": "dns03",
         "interface": "eth0.7"
       }
@@ -484,7 +598,7 @@
     "proxmox_ipset_tracking": {
       "mgmt": {
         "ipset": "proxmox-cluster",
-        "cidr": "2605:4a80:b009:c100::/64",
+        "cidr": "2605:4a80:b00c:7900::/64",
         "label": "mgmt subnet (VLAN 7)"
       }
     },
@@ -503,9 +617,9 @@
       "subnet": "lan",
       "mac_address": "bc:24:11:d7:4c:ec",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105373",
-      "last_value": "2605:4a80:b004:b120:be24:11ff:fed7:4cec",
-      "last_updated": null
+      "last_checked": "2026-12-02T17:26:21.282459",
+      "last_value": "2605:4a80:b004:4070:be24:11ff:fed7:4cec",
+      "last_updated": "2026-09-03T08:22:57.423478"
     },
     {
       "domain": "10g-sw01.ad.alshowto.com",
@@ -514,9 +628,9 @@
       "subnet": "lan",
       "mac_address": "5c:a6:e6:27:41:7c",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105445",
-      "last_value": "2605:4a80:b004:b120:5ea6:e6ff:fe27:417c",
-      "last_updated": "2026-08-11T18:35:38.201059"
+      "last_checked": "2026-12-02T17:26:21.282521",
+      "last_value": "2605:4a80:b004:4070:5ea6:e6ff:fe27:417c",
+      "last_updated": "2026-09-03T08:22:57.756517"
     },
     {
       "domain": "wifi.mgmt.alshowto.com",
@@ -525,9 +639,9 @@
       "subnet": "mgmt",
       "mac_address": "80:69:1a:02:49:36",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105483",
-      "last_value": "2605:4a80:b009:c100:8269:1aff:fe02:4936",
-      "last_updated": null
+      "last_checked": "2026-12-02T17:26:21.282571",
+      "last_value": "2605:4a80:b00c:7900:8269:1aff:fe02:4936",
+      "last_updated": "2026-09-03T07:25:07.453089"
     },
     {
       "domain": "10g-sw02.ad.alshowto.com",
@@ -536,9 +650,9 @@
       "subnet": "lan",
       "mac_address": "54:af:97:8f:c7:a7",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105517",
-      "last_value": "2605:4a80:b004:b120:56af:97ff:fe8f:c7a7",
-      "last_updated": "2026-08-11T22:59:39.700407"
+      "last_checked": "2026-12-02T17:26:21.282609",
+      "last_value": "2605:4a80:b004:4070:56af:97ff:fe8f:c7a7",
+      "last_updated": "2026-09-03T08:22:58.087713"
     },
     {
       "domain": "dns01.ad.alshowto.com",
@@ -547,9 +661,9 @@
       "subnet": "lan",
       "mac_address": "bc:24:11:0b:78:55",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105549",
-      "last_value": "2605:4a80:b004:b120:be24:11ff:fe0b:7855",
-      "last_updated": null
+      "last_checked": "2026-12-02T17:26:21.282640",
+      "last_value": "2605:4a80:b004:4070:be24:11ff:fe0b:7855",
+      "last_updated": "2026-09-03T08:22:58.420224"
     },
     {
       "domain": "dns02.ad.alshowto.com",
@@ -558,9 +672,9 @@
       "subnet": "lan",
       "mac_address": "bc:24:11:46:49:4d",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105584",
-      "last_value": "2605:4a80:b004:b120:be24:11ff:fe46:494d",
-      "last_updated": null
+      "last_checked": "2026-12-02T17:26:21.282673",
+      "last_value": "2605:4a80:b004:4070:be24:11ff:fe46:494d",
+      "last_updated": "2026-09-03T08:22:58.744390"
     },
     {
       "domain": "dns03.ad.alshowto.com",
@@ -569,9 +683,9 @@
       "subnet": "lan",
       "mac_address": "bc:24:11:5c:e8:3c",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105615",
-      "last_value": "2605:4a80:b004:b120:be24:11ff:fe5c:e83c",
-      "last_updated": null
+      "last_checked": "2026-12-02T17:26:21.282704",
+      "last_value": "2605:4a80:b004:4070:be24:11ff:fe5c:e83c",
+      "last_updated": "2026-09-03T08:22:59.073117"
     },
     {
       "domain": "pve01.mgmt.alshowto.com",
@@ -580,9 +694,9 @@
       "subnet": "mgmt",
       "ipv6_host": "::11",
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105684",
-      "last_value": "2605:4a80:b009:c100::11",
-      "last_updated": null,
+      "last_checked": "2026-12-02T17:26:21.282740",
+      "last_value": "2605:4a80:b00c:7900::11",
+      "last_updated": "2026-09-03T07:25:07.789430",
       "proxmox_update": {
         "node": "pve01",
         "iface": "vlan7"
@@ -601,9 +715,9 @@
         "iface": "vlan7"
       },
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105723",
-      "last_value": "2605:4a80:b009:c100::14",
-      "last_updated": "2026-08-13T00:52:22.000509"
+      "last_checked": "2026-12-02T17:26:21.282773",
+      "last_value": "2605:4a80:b00c:7900::14",
+      "last_updated": "2026-09-03T07:25:08.121810"
     },
     {
       "domain": "pve06.mgmt.alshowto.com",
@@ -618,9 +732,9 @@
         "iface": "vlan7"
       },
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105780",
-      "last_value": "2605:4a80:b009:c100::16",
-      "last_updated": "2026-08-13T00:52:22.281487"
+      "last_checked": "2026-12-02T17:26:21.282803",
+      "last_value": "2605:4a80:b00c:7900::16",
+      "last_updated": "2026-09-03T07:25:08.465896"
     },
     {
       "domain": "pve3.mgmt.alshowto.com",
@@ -635,9 +749,249 @@
         "iface": "vlan7"
       },
       "enabled": true,
-      "last_checked": "2026-08-13T09:17:43.105827",
-      "last_value": "2605:4a80:b009:c100::13",
-      "last_updated": "2026-08-13T00:52:22.560549"
+      "last_checked": "2026-12-02T17:26:21.282833",
+      "last_value": "2605:4a80:b00c:7900::13",
+      "last_updated": "2026-09-03T07:25:08.783881"
+    },
+    {
+      "domain": "ns1.rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "AAAA",
+      "target_host": "192.168.0.27",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:21.745683",
+      "last_value": "2001:48f8:20:0:d8fb:8e4d:9ef1:3326",
+      "last_updated": "2026-11-22T20:05:58.710369"
+    },
+    {
+      "domain": "ns2.rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "AAAA",
+      "target_host": "192.168.0.233",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:21.875252",
+      "last_value": "2001:48f8:20:0:c9ac:caaa:c441:5740",
+      "last_updated": "2026-08-17T15:08:42.606059"
+    },
+    {
+      "domain": "ns1.rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "A",
+      "target_host": "192.168.0.27",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:22.065774",
+      "last_value": "96.2.31.50",
+      "last_updated": "2026-11-22T01:04:56.867016"
+    },
+    {
+      "domain": "ns2.rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "A",
+      "target_host": "192.168.0.233",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:22.194842",
+      "last_value": "165.23.32.238",
+      "last_updated": null
+    },
+    {
+      "domain": "rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "A",
+      "target_host": "192.168.0.27",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:22.356991",
+      "last_value": "96.2.31.50",
+      "last_updated": "2026-11-22T01:04:57.275490"
+    },
+    {
+      "domain": "*.rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "A",
+      "target_host": "192.168.0.27",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:22.517159",
+      "last_value": "96.2.31.50",
+      "last_updated": "2026-11-22T01:04:57.623132"
+    },
+    {
+      "domain": "rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "AAAA",
+      "target_host": "192.168.0.27",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:22.689812",
+      "last_value": "2001:48f8:20:0:d8fb:8e4d:9ef1:3326",
+      "last_updated": "2026-11-22T20:05:59.625532"
+    },
+    {
+      "domain": "*.rv-tx.com",
+      "zone": "rv-tx.com",
+      "record_type": "AAAA",
+      "target_host": "192.168.0.27",
+      "interface": "eth1",
+      "ssh_user": "debian",
+      "enabled": true,
+      "connection": "paramiko",
+      "ssh_extra_args": [],
+      "detect_command": null,
+      "detect_regex": null,
+      "cli_prompt_regex": "[>#]\\s*$",
+      "enable_command": null,
+      "enable_password_ref": null,
+      "logout_command": "exit",
+      "ssh_password_ref": null,
+      "detect_url": null,
+      "login_url": null,
+      "login_fields": {},
+      "login_password_field": null,
+      "login_password_transform": "none",
+      "login_password_ref": null,
+      "session_param_regex": null,
+      "session_param_name": "session_id",
+      "verify_tls": true,
+      "last_checked": "2026-12-02T17:26:22.849634",
+      "last_value": "2001:48f8:20:0:d8fb:8e4d:9ef1:3326",
+      "last_updated": "2026-11-22T20:05:59.949943"
     }
   ]
 }

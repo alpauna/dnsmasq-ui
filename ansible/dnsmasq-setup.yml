@@ -1,8 +1,23 @@
 ---
+# RETIRED: the DNS servers run BIND9 (ansible/bind9-setup.yml), which
+# keeps dnsmasq masked. Running this playbook would re-enable and start
+# dnsmasq, which steals TCP 53 from named and breaks zone transfers (the
+# 2026-11-22 -> 2026-12-02 mgmt.alshowto.com outage). Kept for history
+# and the Docker dns-node image; refuses to run unless explicitly
+# overridden with -e allow_dnsmasq_setup=true.
 - name: Setup dnsmasq DNS servers with monitoring
   hosts: dns_servers
   become: yes
   gather_facts: yes
+
+  pre_tasks:
+    - name: Refuse to run -- dnsmasq is retired in favour of BIND9
+      fail:
+        msg: >-
+          dnsmasq-setup.yml is retired; use bind9-setup.yml. Re-enabling
+          dnsmasq breaks BIND's TCP 53. Override with
+          -e allow_dnsmasq_setup=true only if you really mean it.
+      when: not (allow_dnsmasq_setup | default(false) | bool)
 
   vars:
     dnsmasq_config_dir: /etc/dnsmasq.d

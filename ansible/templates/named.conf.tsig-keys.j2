@@ -1,0 +1,8 @@
+// Managed by ansible/bind9-setup.yml from Ansible Vault (vault_bind_tsig_keys).
+// root:bind 0640 -- do not copy these secrets into named.conf.local or the repo.
+{% for key in vault_bind_tsig_keys %}
+key "{{ key.name }}" {
+	algorithm {{ key.algorithm | default('hmac-sha256') }};
+	secret "{{ key.secret }}";
+};
+{% endfor %}

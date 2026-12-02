@@ -3,15 +3,15 @@
 // from app-multi-zone.py's generator/deploy path, never from this
 // playbook -- see the "static-content landmine" note in
 // ansible/dnsmasq-setup.yml's history, deliberately not repeated here.
-// Adding a new zone means adding it to this template's `zones` var and
-// re-running the playbook -- app-multi-zone.py doesn't create zone
-// stanzas on its own, only record content within zones already declared
-// here.
+// Adding a new zone means adding it to the playbook's internal_zones or
+// public_zones var and re-running it -- app-multi-zone.py doesn't create
+// zone stanzas on its own, only record content within zones already
+// declared here.
 
 // Only mgmt.alshowto.com uses this today -- see the DNSSEC-HA note in
 // the migration plan for why signing only happens on one real primary
-// (this node) with dns02/03 as AXFR secondaries, not independently on
-// all three nodes.
+// ({{ bind_primary_host }}) with the other nodes as AXFR secondaries, not
+// independently on all three nodes.
 dnssec-policy "mgmt-policy" {
 	keys {
 		ksk key-directory lifetime unlimited algorithm ecdsap256sha256;
@@ -25,68 +25,96 @@ dnssec-policy "mgmt-policy" {
 	signatures-validity 14d;
 };
 
-{% if mgmt_public_ip %}
-// Split-horizon views, added 2026-08-13 after discovering that a
-// source-IP allow-query ACL cannot scope Pangolin's public-facing DNS
-// resource: Pangolin's site/newt relay agent runs INSIDE the mgmt VLAN
-// and makes the final hop to BIND from its own LAN address (confirmed
-// live via tcpdump: a query relayed from the real internet arrived at
-// BIND from 192.168.7.110, indistinguishable by source IP from genuine
-// LAN traffic). Splitting by DESTINATION address instead:
-// {{ mgmt_public_ip }} is a second, dedicated address on this node
-// (see mgmt_public_ips in bind9-setup.yml, and the corresponding
-// netplan addition on eth0.7 -- NOT managed by this playbook, see that
-// file's own history) used only as Pangolin's target for the
-// mgmt.alshowto.com raw TCP/UDP:53 resource -- only mgmt.alshowto.com
-// is servable there, and only non-recursively (authoritative-only, so
-// this can never become an open resolver for internet clients). Every
-// other address (including this node's normal mgmt-VLAN address) falls
-// through to the "internal" view below, unchanged from before views
-// existed.
+{% if is_bind_primary %}
+// TSIG keys for RFC2136 updates (traefik-acme: Traefik/lego on
+// pangolin.alshowto.com for mgmt.alshowto.com; rvtx-acme: the rv-tx
+// project for rv-tx.com). Secrets live in a separate root:bind 0640
+// file written by the playbook from Ansible Vault (vault_bind_tsig_keys)
+// -- never inline here, since this file is world-readable and the repo
+// is public. Each key's reach is limited by its zone's update-policy.
+include "{{ bind_tsig_keys_file }}";
+
+{% endif %}
+// Split-horizon views (added 2026-08-13). A source-IP allow-query ACL
+// can't tell Pangolin-relayed internet traffic from genuine LAN traffic:
+// the relay agent (newt) makes the final hop from its own LAN address.
+// So the split is by DESTINATION address: each node has dedicated
+// address(es) that land in "public"; everything else (including the
+// node's normal address) falls through to "internal".
+//
+// {{ bind_primary_host }}: the public view is UPDATE-ONLY (allow-query none,
+// no recursion) on .241 (traefik-acme; never actually brought up on an
+// interface) and .242 (rvtx-acme; real secondary address on eth0,
+// /etc/netplan/91-rvtx-acme.yaml). Update processing isn't gated by
+// allow-query, so a correctly TSIG-signed UPDATE still reaches the
+// zone's update-policy.
+// Secondaries: the public view answers ordinary queries (allow-query
+// any, authoritative-only) on the Pangolin target address, plus dns03's
+// own WAN addresses (rv-tx.com's public NS).
 view "public" {
-	match-destinations { {{ mgmt_public_ip }}; };
+	match-destinations { {{ public_view[inventory_hostname].destinations | join('; ') }}; };
+{% if is_bind_primary %}
+	allow-query { none; };
+	allow-recursion { none; };
+{% else %}
 	allow-recursion { none; };
 	allow-query { any; };
+{% endif %}
 
-	zone "{{ mgmt_zone }}" {
-{% if is_mgmt_signing_primary %}
+{% for zone in public_zones %}
+{% if is_bind_primary %}
+	// The REAL zone definition lives here (not in "internal") so that
+	// "internal"'s in-view reference can resolve -- BIND requires the
+	// referenced view to be defined earlier in the file.
+	zone "{{ zone.name }}" {
 		type primary;
-		file "{{ bind_zone_dir }}/db.{{ mgmt_zone }}";
+		file "{{ bind_zone_dir }}/db.{{ zone.name }}";
+{% if zone.dnssec %}
 		dnssec-policy "mgmt-policy";
 		inline-signing yes;
 		serial-update-method unixtime;
-		allow-transfer { {{ mgmt_secondary_ips | join('; ') }}; };
-		also-notify { {{ mgmt_secondary_ips | join('; ') }}; };
-{% else %}
-		type secondary;
-		file "{{ bind_zone_dir }}/db.{{ mgmt_zone }}";
-		primaries { {{ mgmt_primary_ip }}; };
 {% endif %}
+		allow-transfer { {{ bind_secondary_ips | join('; ') }}; };
+		also-notify { {{ bind_secondary_ips | join('; ') }}; };
+		allow-query { {{ allowed_query_networks | join('; ') }}; };
+		update-policy {
+			grant {{ zone.update_grant }};
+		};
 	};
+{% else %}
+	zone "{{ zone.name }}" {
+		type secondary;
+		file "{{ bind_zone_dir }}/db.{{ zone.name }}";
+		primaries { {{ bind_primary_ip }}; };
+	};
+{% endif %}
+{% if not loop.last %}
+
+{% endif %}
+{% endfor %}
 };
 
 view "internal" {
 	match-destinations { any; };
 	allow-query { {{ allowed_query_networks | join('; ') }}; };
 
-{% for zone in forward_zones %}
-{% if zone != mgmt_zone %}
+{% for zone in internal_zones %}
 	zone "{{ zone }}" {
 		type primary;
 		file "{{ bind_zone_dir }}/db.{{ zone }}";
 	};
 
-{% endif %}
 {% endfor %}
 	// Same zone data as the "public" view's real definition above --
-	// in-view shares it without a second independent AXFR-managed
-	// copy. LAN clients querying this node's normal address still get
-	// mgmt.alshowto.com, governed by THIS view's own allow-query (LAN
+	// in-view shares it without a second copy. LAN clients querying this
+	// node's normal address get it under THIS view's allow-query (LAN
 	// only), not the public view's.
-	zone "{{ mgmt_zone }}" {
+{% for zone in public_zones %}
+	zone "{{ zone.name }}" {
 		in-view public;
 	};
 
+{% endfor %}
 {% for rzone in reverse_zones %}
 	zone "{{ rzone }}" {
 		type primary;
@@ -94,43 +122,11 @@ view "internal" {
 	};
 
 {% endfor %}
-	// Moved in from named.conf's top-level include -- BIND requires
-	// every zone (root hints included) to live inside a view once any
-	// view is defined. See the "Remove root-hints from the top-level
-	// include" task in bind9-setup.yml, which removes the now-
-	// conflicting top-level include for hosts that reach this branch.
+	// BIND requires every zone (root hints included) to live inside a
+	// view once any view is defined -- see the "Remove root-hints"
+	// task in bind9-setup.yml.
 	zone "." {
 		type hint;
 		file "/usr/share/dns/root.hints";
 	};
 };
-{% else %}
-{% for zone in forward_zones %}
-zone "{{ zone }}" {
-{% if zone == mgmt_zone and is_mgmt_signing_primary %}
-	type primary;
-	file "{{ bind_zone_dir }}/db.{{ zone }}";
-	dnssec-policy "mgmt-policy";
-	inline-signing yes;
-	serial-update-method unixtime;
-	allow-transfer { {{ mgmt_secondary_ips | join('; ') }}; };
-	also-notify { {{ mgmt_secondary_ips | join('; ') }}; };
-{% elif zone == mgmt_zone %}
-	type secondary;
-	file "{{ bind_zone_dir }}/db.{{ zone }}";
-	primaries { {{ mgmt_primary_ip }}; };
-{% else %}
-	type primary;
-	file "{{ bind_zone_dir }}/db.{{ zone }}";
-{% endif %}
-};
-
-{% endfor %}
-{% for rzone in reverse_zones %}
-zone "{{ rzone }}" {
-	type primary;
-	file "{{ bind_zone_dir }}/db.{{ rzone }}";
-};
-
-{% endfor %}
-{% endif %}
