@@ -138,7 +138,7 @@ ansible-vault encrypt ansible/vault.yml
 ```env
 PROXMOX_HOST=192.168.7.13
 PROXMOX_USER=root
-PROXMOX_PASSWORD=Hpy@7400adm        # ⚠️ SENSITIVE - use .env only
+PROXMOX_PASSWORD=xxx        # ⚠️ SENSITIVE - use .env only
 PROXMOX_API_TOKEN=xxx               # ⚠️ SENSITIVE - use vault
 ```
 

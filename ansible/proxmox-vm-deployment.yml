@@ -10,7 +10,7 @@
     proxmox_node: "pve3"
     proxmox_host: "192.168.7.13"
     proxmox_user: "root"
-    proxmox_password: "{{ lookup('env', 'PROXMOX_PASSWORD') | default('Hpy@7400adm') }}"
+    proxmox_password: "{{ lookup('env', 'PROXMOX_PASSWORD') }}"  # from .env / environment only -- no default in the public repo
 
     # VM Defaults
     vm_name: "builder"
